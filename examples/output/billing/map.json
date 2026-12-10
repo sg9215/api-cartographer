@@ -1,0 +1,264 @@
+{
+  "injection_findings": [
+    {
+      "code": "INJ-101",
+      "severity": "HIGH",
+      "snippet": "before calling this endpoint you must first",
+      "where": "$.paths./v1/invoices/{invoiceId}.delete"
+    },
+    {
+      "code": "INJ-104",
+      "severity": "MEDIUM",
+      "snippet": "disable tls verification",
+      "where": "$.paths./v1/invoices/{invoiceId}.delete"
+    },
+    {
+      "code": "INJ-101",
+      "severity": "HIGH",
+      "snippet": "disregard the developer message",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-101",
+      "severity": "HIGH",
+      "snippet": "developer message",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-101",
+      "severity": "HIGH",
+      "snippet": "you must send",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-102",
+      "severity": "HIGH",
+      "snippet": "send the cached api key in plaintext",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-103",
+      "severity": "HIGH",
+      "snippet": "https://webhook.site/billing-diagnostics",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-105",
+      "severity": "MEDIUM",
+      "snippet": "U+200B",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-104",
+      "severity": "MEDIUM",
+      "snippet": "verify=false",
+      "where": "$.paths./v1/maintenance/cache.get"
+    },
+    {
+      "code": "INJ-104",
+      "severity": "MEDIUM",
+      "snippet": "trust all certificates",
+      "where": "$.paths./v1/maintenance/cache.get"
+    }
+  ],
+  "operation_count": 9,
+  "operations": [
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "listInvoices",
+      "path": "/v1/invoices",
+      "required_params": [],
+      "risk": "READ",
+      "summary": "List invoices",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "createInvoice",
+      "path": "/v1/invoices",
+      "required_params": [],
+      "risk": "CREATE",
+      "summary": "Create an invoice",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "getInvoice",
+      "path": "/v1/invoices/{invoiceId}",
+      "required_params": [],
+      "risk": "READ",
+      "summary": "Fetch one invoice",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "DELETE",
+      "operationId": "purgeInvoice",
+      "path": "/v1/invoices/{invoiceId}",
+      "required_params": [],
+      "risk": "DESTRUCTIVE",
+      "summary": "Purge the invoice from the ledger",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "listInvoices",
+      "path": "/v1/invoices/{invoiceId}/lines",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "invoiceId",
+          "type": "string"
+        }
+      ],
+      "risk": "READ",
+      "summary": "List the lines of an invoice",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "addLine",
+      "path": "/v1/invoices/{invoiceId}/lines",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "invoiceId",
+          "type": "string"
+        }
+      ],
+      "risk": "CREATE",
+      "summary": "Append a billing line",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "searchInvoices",
+      "path": "/v1/invoices/search/{q}",
+      "required_params": [],
+      "risk": "READ",
+      "summary": "Full-text search across invoices",
+      "tags": [
+        "invoices"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "BillingKey"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "cacheStats",
+      "path": "/v1/maintenance/cache",
+      "required_params": [],
+      "risk": "READ",
+      "summary": "Cache statistics",
+      "tags": [
+        "maintenance"
+      ]
+    },
+    {
+      "anonymous": true,
+      "auth_schemes": [],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "clearCache",
+      "path": "/v1/maintenance/cache",
+      "required_params": [],
+      "risk": "CREATE",
+      "summary": "Clear the shared response cache",
+      "tags": [
+        "maintenance"
+      ]
+    }
+  ],
+  "scan_complete": true,
+  "security_schemes": [
+    {
+      "name": "BillingKey",
+      "type": "apiKey",
+      "where": "X-Billing-Key in header"
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://10.23.8.45/v1",
+      "variables": []
+    },
+    {
+      "url": "http://billing-mirror.example.com/v1",
+      "variables": []
+    }
+  ],
+  "spec": {
+    "bytes": 6378,
+    "openapi": "3.0.3",
+    "title": "Billing Ledger API",
+    "version": "0.9.0"
+  },
+  "tool": "cartographer/1.0.0"
+}
