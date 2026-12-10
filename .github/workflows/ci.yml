@@ -45,9 +45,11 @@ jobs:
           echo "clean"
       - name: Audit exit code contract on the poisoned fixture
         run: |
+          set +e
           python3 cartographer.py audit examples/specs/billing-ledger-api.json \
             --out /tmp/audit-out
           rc=$?
+          set -e
           if [ "$rc" -ne 2 ]; then
             echo "expected exit 2 (findings), got $rc"; exit 1
           fi
