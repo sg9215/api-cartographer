@@ -1,0 +1,228 @@
+{
+  "injection_findings": [],
+  "operation_count": 9,
+  "operations": [
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "listCustomers",
+      "path": "/customers",
+      "required_params": [],
+      "risk": "READ",
+      "summary": "List customers, newest first",
+      "tags": [
+        "customers"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "createCustomer",
+      "path": "/customers",
+      "required_params": [],
+      "risk": "CREATE",
+      "summary": "Create a customer from a draft",
+      "tags": [
+        "customers"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "getCustomer",
+      "path": "/customers/{customerId}",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "customerId",
+          "type": "string"
+        }
+      ],
+      "risk": "READ",
+      "summary": "Fetch one customer",
+      "tags": [
+        "customers"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "PUT",
+      "operationId": "replaceCustomer",
+      "path": "/customers/{customerId}",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "customerId",
+          "type": "string"
+        }
+      ],
+      "risk": "MODIFY",
+      "summary": "Replace the customer record",
+      "tags": [
+        "customers"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": true,
+      "idempotent": true,
+      "method": "DELETE",
+      "operationId": "deleteCustomer",
+      "path": "/customers/{customerId}",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "customerId",
+          "type": "string"
+        }
+      ],
+      "risk": "DESTRUCTIVE",
+      "summary": "Delete the customer and its notes",
+      "tags": [
+        "customers"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": true,
+      "method": "GET",
+      "operationId": "listNotes",
+      "path": "/customers/{customerId}/notes",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "customerId",
+          "type": "string"
+        }
+      ],
+      "risk": "READ",
+      "summary": "List notes attached to a customer",
+      "tags": [
+        "notes"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "addNote",
+      "path": "/customers/{customerId}/notes",
+      "required_params": [
+        {
+          "in": "path",
+          "name": "customerId",
+          "type": "string"
+        }
+      ],
+      "risk": "CREATE",
+      "summary": "Attach a note to a customer",
+      "tags": [
+        "notes"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [
+        "admin"
+      ],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "reindexSearch",
+      "path": "/admin/reindex",
+      "required_params": [],
+      "risk": "CREATE",
+      "summary": "Rebuild the search index (heavy: takes minutes)",
+      "tags": [
+        "admin"
+      ]
+    },
+    {
+      "anonymous": false,
+      "auth_schemes": [
+        "ApiKeyAuth"
+      ],
+      "danger_words": [
+        "admin",
+        "reset"
+      ],
+      "deprecated": false,
+      "idempotent": false,
+      "method": "POST",
+      "operationId": "resetCache",
+      "path": "/admin/reset-cache",
+      "required_params": [],
+      "risk": "CREATE",
+      "summary": "Drop and rebuild the response cache (admin)",
+      "tags": [
+        "admin"
+      ]
+    }
+  ],
+  "scan_complete": true,
+  "security_schemes": [
+    {
+      "name": "ApiKeyAuth",
+      "type": "apiKey",
+      "where": "X-CRM-Key in header"
+    }
+  ],
+  "servers": [
+    {
+      "url": "https://crm.example.com/api",
+      "variables": []
+    },
+    {
+      "url": "https://crm-staging.example.com/api",
+      "variables": []
+    }
+  ],
+  "spec": {
+    "bytes": 10287,
+    "openapi": "3.0.3",
+    "title": "Demo CRM API",
+    "version": "1.4.0"
+  },
+  "tool": "cartographer/1.0.0"
+}
