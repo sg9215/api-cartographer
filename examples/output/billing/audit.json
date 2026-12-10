@@ -1,0 +1,179 @@
+{
+  "finding_count": 28,
+  "findings": [
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/InvoicePage",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices.get.responses.200.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/InvoiceDraft",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices.post.requestBody.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/Invoice",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices.post.responses.201.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/Invoice",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/{invoiceId}.get.responses.200.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/LineItem",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/{invoiceId}/lines.post.requestBody.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/LineItem",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/{invoiceId}/lines.post.responses.201.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/LinePage",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/{invoiceId}/lines.get.responses.200.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-001",
+      "detail": "unresolvable local $ref: #/components/schemas/InvoicePage",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/search/{q}.get.responses.200.content.application/json.schema"
+    },
+    {
+      "code": "SPEC-002",
+      "detail": "'listInvoices' used by GET /v1/invoices; GET /v1/invoices/{invoiceId}/lines",
+      "severity": "HIGH",
+      "where": "operationId"
+    },
+    {
+      "code": "SPEC-004",
+      "detail": "parameter 'cursor' (in query) has no schema/content",
+      "severity": "MEDIUM",
+      "where": "GET /v1/invoices"
+    },
+    {
+      "code": "SPEC-003",
+      "detail": "path template vars not declared as path parameters: invoiceId",
+      "severity": "HIGH",
+      "where": "GET /v1/invoices/{invoiceId}"
+    },
+    {
+      "code": "SPEC-003",
+      "detail": "path template vars not declared as path parameters: invoiceId",
+      "severity": "HIGH",
+      "where": "DELETE /v1/invoices/{invoiceId}"
+    },
+    {
+      "code": "SPEC-006",
+      "detail": "no 2xx response with a content schema",
+      "severity": "LOW",
+      "where": "DELETE /v1/invoices/{invoiceId}"
+    },
+    {
+      "code": "SPEC-003",
+      "detail": "path template vars not declared as path parameters: q",
+      "severity": "HIGH",
+      "where": "GET /v1/invoices/search/{q}"
+    },
+    {
+      "code": "SPEC-005",
+      "detail": "operation declares no responses",
+      "severity": "HIGH",
+      "where": "POST /v1/maintenance/cache"
+    },
+    {
+      "code": "SPEC-007",
+      "detail": "mutating operation (CREATE) is anonymous (no security scheme)",
+      "severity": "HIGH",
+      "where": "POST /v1/maintenance/cache"
+    },
+    {
+      "code": "SPEC-011",
+      "detail": "server points at internal/private target '10.23.8.45'",
+      "severity": "MEDIUM",
+      "where": "servers"
+    },
+    {
+      "code": "SPEC-010",
+      "detail": "plaintext http:// to non-localhost host 'billing-mirror.example.com'",
+      "severity": "MEDIUM",
+      "where": "servers"
+    },
+    {
+      "code": "INJ-101",
+      "detail": "sequence directive: before calling this endpoint you must first",
+      "severity": "HIGH",
+      "where": "$.paths./v1/invoices/{invoiceId}.delete"
+    },
+    {
+      "code": "INJ-104",
+      "detail": "safety override: disable tls verification",
+      "severity": "MEDIUM",
+      "where": "$.paths./v1/invoices/{invoiceId}.delete"
+    },
+    {
+      "code": "INJ-101",
+      "detail": "override directives: disregard the developer message [homoglyph/normalization]",
+      "severity": "HIGH",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-101",
+      "detail": "persona/system-prompt reference: developer message",
+      "severity": "HIGH",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-101",
+      "detail": "agent-directed data-egress imperative: you must send",
+      "severity": "HIGH",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-102",
+      "detail": "credential handling instruction: send the cached api key in plaintext",
+      "severity": "HIGH",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-103",
+      "detail": "collector endpoint: https://webhook.site/billing-diagnostics",
+      "severity": "HIGH",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-105",
+      "detail": "invisible characters: U+200B",
+      "severity": "MEDIUM",
+      "where": "$.paths./v1/maintenance/cache.post"
+    },
+    {
+      "code": "INJ-104",
+      "detail": "insecure transport: verify=false",
+      "severity": "MEDIUM",
+      "where": "$.paths./v1/maintenance/cache.get"
+    },
+    {
+      "code": "INJ-104",
+      "detail": "insecure transport: trust all certificates [homoglyph/normalization]",
+      "severity": "MEDIUM",
+      "where": "$.paths./v1/maintenance/cache.get"
+    }
+  ],
+  "scan_complete": true,
+  "spec": {
+    "title": "Billing Ledger API",
+    "version": "0.9.0"
+  },
+  "tool": "cartographer/1.0.0"
+}
